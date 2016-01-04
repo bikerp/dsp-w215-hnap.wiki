@@ -2,20 +2,21 @@
 
 ###Basic info
 The device uses HNAP protocol which is SOAP based protocol [wikipedia](https://en.wikipedia.org/wiki/Home_Network_Administration_Protocol)
-List of available actions is available at address http://<device ip address>/HNAP1
+List of available actions is available at address `http://<device ip address>/HNAP1`
 
 ###Requests
 HNAP action requests must be authenticated and contain these HTTP headers:<br>
-* SOAPAction - SOAP action name with full namespace (e.g. http://purenetworks.com/HNAP1/GetDeviceSettings)
+* SOAPAction - SOAP action name with full namespace (e.g. `http://purenetworks.com/HNAP1/GetDeviceSettings`)
 * HNAP_AUTH - authentication information
 * Cookie - authentication cookie
 
 Requests are executed using HTTP POST method.
 Body of the request must have this structure:<br>
+```
 <?xml version="1.0" encoding="utf-8"?>
-<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"     xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
     <IsDeviceReady xmlns="http://purenetworks.com/HNAP1/"/>
   </soap:Body>
 </soap:Envelope>
-`
+```
