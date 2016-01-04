@@ -11,7 +11,7 @@ HNAP action requests must be authenticated and contain these HTTP headers:<br>
 * Cookie - authentication cookie
 
 Requests are executed using HTTP POST method.
-Body of the request must have this structure:<br>
+Body of the request must be properly formatted. Here is an example of **IsDeviceReady** action:<br>
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -22,7 +22,7 @@ Body of the request must have this structure:<br>
 ```
 
 ###Response
-Response returned is similar to request and contain desired information
+Response returned is similar to request and contains desired information. Here is the example of **IsDeviceReady** action response:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
