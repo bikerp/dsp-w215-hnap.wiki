@@ -20,3 +20,16 @@ Body of the request must have this structure:<br>
   </soap:Body>
 </soap:Envelope>
 ```
+
+###Response
+Response returned is similar to request and contain desired information
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <IsDeviceReadyResponse xmlns="http://purenetworks.com/HNAP1/">
+      <IsDeviceReadyResult>OK</IsDeviceReadyResult>
+    </IsDeviceReadyResponse>
+  </soap:Body>
+</soap:Envelope>
+```
