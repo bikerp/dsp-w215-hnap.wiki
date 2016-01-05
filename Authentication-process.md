@@ -3,7 +3,7 @@
 In order to perform authentication two requests must be performed.
 
 ##Step one
-Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey` that are necessary for building the second authentication request.
+Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey` elements that are necessary for building the second authentication request.
 
 ###Request
 ```
