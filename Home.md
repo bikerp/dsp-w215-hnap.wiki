@@ -1,7 +1,7 @@
 #D-Link DSP-W215 mydlink Home Smart Plug
 
 ###Basic info
-The device uses HNAP protocol which is SOAP based protocol [wikipedia](https://en.wikipedia.org/wiki/Home_Network_Administration_Protocol)
+The device uses [HNAP](https://en.wikipedia.org/wiki/Home_Network_Administration_Protocol) protocol which is SOAP based protocol
 List of available actions is available at address `http://<device ip address>/HNAP1`
 
 ###Requests
