@@ -3,7 +3,8 @@
 In order to perform authentication two requests must be performed.
 
 ##Step one
-Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey`
+Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey` that are necessary for building the second authentication request.
+
 ###Request
 ```
 Headers:
@@ -38,6 +39,10 @@ Headers:
 ```
 
 ###Step two
+Now we build the second request using values retrieved in previous response. of `Challenge`, `Cookie` and `PublicKey` elements.<br>
+Value of `Cookie` will be used for HTTP header `Cookie`<br>
+Values `Challenge` and `PublicKey` are used for encryption of login password. The encrypted password will be used for HTTP header `HNAP_AUTH`
+
 ###Request
 ```
 Headers:
