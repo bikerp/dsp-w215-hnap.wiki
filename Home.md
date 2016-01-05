@@ -22,7 +22,7 @@ Body of the request must be properly formatted. Here is an example of **IsDevice
 ```
 
 ###Response
-Response returned is similar to request and contains desired information. Here is the example of **IsDeviceReady** action response:
+Response returned uses the same formatting as request and contains desired information. Here is an example of **IsDeviceReady** action response:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
