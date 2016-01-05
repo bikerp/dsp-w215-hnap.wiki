@@ -3,6 +3,7 @@
 In order to perform authentication two requests must be performed.
 
 ##Step one
+Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey`
 ###Request
 ```
 Headers:
