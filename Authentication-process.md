@@ -39,9 +39,9 @@ Headers:
 ```
 
 ###Step two
-Now we build the second request using values retrieved in previous response. of `Challenge`, `Cookie` and `PublicKey` elements.<br>
+Now we build the second request using values retrieved in previous response.<br>
 Value of `Cookie` will be used for HTTP header `Cookie`<br>
-Values `Challenge` and `PublicKey` are used for encryption of login password. The encrypted password will be used for HTTP header `HNAP_AUTH`
+Values `Challenge` and `PublicKey` will be used for encryption of login password. The encrypted password will be used for HTTP header `HNAP_AUTH`
 
 ###Request
 ```
