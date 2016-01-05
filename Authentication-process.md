@@ -5,6 +5,10 @@ In order to perform authentication two requests must be performed.
 ##Step one
 ###Request
 ```
+Headers:
+"Content-Type": "text/xml; charset=utf-8"
+"SOAPAction": "http://purenetworks.com/HNAP1/Login"
+
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
@@ -35,6 +39,12 @@ In order to perform authentication two requests must be performed.
 ###Step two
 ###Request
 ```
+Headers:
+"Content-Type": "text/xml; charset=utf-8"
+"SOAPAction": "http://purenetworks.com/HNAP1/Login"
+"HNAP_AUTH": "........"
+"Cookie": "uid=........"
+
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
   <soap:Body>
