@@ -19,7 +19,7 @@ Submit request for action `GetWLanRadios`
 In the response you get `<RadioID>RADIO_2.4GHz</RadioID>` which you use for subsequent requests.
 
 ### Run survey of wireless networks
-Submit request for action `SetTriggerWirelessSiteSurvey` and include `RadioID' retrieved from previous step.
+Submit request for action `SetTriggerWirelessSiteSurvey` and include `RadioID` retrieved from previous step.
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -27,6 +27,60 @@ Submit request for action `SetTriggerWirelessSiteSurvey` and include `RadioID' r
     <SetTriggerWirelessSiteSurvey xmlns="http://purenetworks.com/HNAP1/">
       <RadioID>RADIO_2.4GHz</RadioID>
     </SetTriggerWirelessSiteSurvey>
+  </soap:Body>
+</soap:Envelope>
+```
+
+In the response element `WaitTime` there is an information when the survey will be completed
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <SetTriggerWirelessSiteSurveyResponse xmlns="http://purenetworks.com/HNAP1/">
+      <SetTriggerWirelessSiteSurveyResult>OK</SetTriggerWirelessSiteSurveyResult>
+      <WaitTime>8</WaitTime>
+    </SetTriggerWirelessSiteSurveyResponse>
+  </soap:Body>
+</soap:Envelope>
+```
+
+After the period submit request for action `GetSiteSurvey`
+```
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <GetSiteSurvey xmlns="http://purenetworks.com/HNAP1/">
+      <RadioID>RADIO_2.4GHz</RadioID>
+    </GetSiteSurvey>
+  </soap:Body>
+</soap:Envelope>
+```
+
+In the response you receive list of discovered wireless networks with all necessary details for the final step:
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <GetSiteSurveyResponse xmlns="http://purenetworks.com/HNAP1/">
+      <GetSiteSurveyResult>OK</GetSiteSurveyResult>
+      <APStatInfoLists>
+        <APStatInfo>
+          <SSID>My_Network</SSID>
+          <MacAddress>XX:XX:XX:XX:XX:XX</MacAddress>
+          <SupportedSecurity>
+            <SecurityInfo>
+              <SecurityType>WPA2-PSK</SecurityType>
+              <Encryptions>
+                <string>AES</string>
+              </Encryptions>
+            </SecurityInfo>
+          </SupportedSecurity>
+          <Channel>3</Channel>
+          <SignalStrength>82</SignalStrength>
+        </APStatInfo>
+      </APStatInfoLists>
+    </GetSiteSurveyResponse>
   </soap:Body>
 </soap:Envelope>
 ```
