@@ -3,7 +3,7 @@
 In order to connect the plug into your wifi you must do following:<br>
 * retrieve RadioID
 * obtain WLAN information (you can use build-in survey of available WLANs)
-* set AP client
+* set up AP client
 
 ### Retrieve RadioID
 Submit request for action `GetWLanRadios`
@@ -81,6 +81,32 @@ In the response you receive list of discovered wireless networks with all necess
         </APStatInfo>
       </APStatInfoLists>
     </GetSiteSurveyResponse>
+  </soap:Body>
+</soap:Envelope>
+```
+
+### Set up AP client
+Submit final request for action `SetAPClientSettings` and put the proper wireless network information.
+```
+<?xml version="1.0" encoding="utf-8"?>
+<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <SetAPClientSettings xmlns="http://purenetworks.com/HNAP1/">
+      <Enabled>true</Enabled>
+      <RadioID>RADIO_2.4GHz</RadioID>
+      <SSID>My_Network</SSID>
+      <MacAddress>XX:XX:XX:XX:XX:XX</MacAddress>
+      <ChannelWidth>0</ChannelWidth>
+      <SupportedSecurity>
+        <SecurityInfo>
+          <SecurityType>WPA2-PSK</SecurityType>
+          <Encryptions>
+            <string>AES</string>
+          </Encryptions>
+        </SecurityInfo>
+      </SupportedSecurity>
+      <Key>.........</Key>
+    </SetAPClientSettings>
   </soap:Body>
 </soap:Envelope>
 ```
