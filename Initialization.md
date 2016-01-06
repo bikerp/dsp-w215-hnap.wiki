@@ -86,7 +86,8 @@ In the response you receive list of discovered wireless networks with all necess
 ```
 
 ### Set up AP client
-Submit final request for action `SetAPClientSettings` and put the proper wireless network information.
+Submit final request for action `SetAPClientSettings` and put the proper wireless network information.<br>
+The element `Key` contains encrypted password for you wireless network.
 ```
 <?xml version="1.0" encoding="utf-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
