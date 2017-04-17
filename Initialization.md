@@ -1,4 +1,4 @@
-#Initialization
+# Initialization
 
 In order to connect the plug into your wifi you must do following:<br>
 * retrieve RadioID
