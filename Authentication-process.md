@@ -1,11 +1,11 @@
-#Authentication process
+# Authentication process
 
 In order to perform authentication two requests must be performed.
 
-##Step one
+## Step one
 Send login request and wait for returned values of `Challenge`, `Cookie` and `PublicKey` elements that are necessary for building the second authentication request.
 
-###Request
+### Request
 ```
 Headers:
 "Content-Type": "text/xml; charset=utf-8"
@@ -23,7 +23,7 @@ Headers:
   </soap:Body>
 </soap:Envelope>
 ```
-###Response
+### Response
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
@@ -38,12 +38,12 @@ Headers:
 </soap:Envelope>
 ```
 
-###Step two
+### Step two
 Now we build the second request using values retrieved in previous response.<br>
 Value of `Cookie` will be used for HTTP header `Cookie`<br>
 Values `Challenge` and `PublicKey` will be used for encryption of login password. The encrypted password will be used for HTTP header `HNAP_AUTH`
 
-###Request
+### Request
 ```
 Headers:
 "Content-Type": "text/xml; charset=utf-8"
@@ -64,7 +64,7 @@ Headers:
 </soap:Envelope>
 ```
 
-###Response
+### Response
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
